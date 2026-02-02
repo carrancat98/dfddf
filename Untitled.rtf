@@ -1,0 +1,182 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2867
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="en">\
+<head>\
+  <meta charset="UTF-8" />\
+  <title>Be My Valentine</title>\
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />\
+  <style>\
+    * \{ box-sizing: border-box; \}\
+    body \{\
+      margin: 0;\
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;\
+      background: linear-gradient(135deg, #ffffff, #ffe6e6);\
+      color: #b30000;\
+      height: 100vh;\
+      overflow: hidden;\
+    \}\
+\
+    .page \{\
+      display: none;\
+      height: 100vh;\
+      width: 100vw;\
+      align-items: center;\
+      justify-content: center;\
+      flex-direction: column;\
+      text-align: center;\
+    \}\
+\
+    .page.active \{\
+      display: flex;\
+    \}\
+\
+    h1 \{\
+      font-size: 3rem;\
+      margin-bottom: 40px;\
+    \}\
+\
+    .buttons \{\
+      position: relative;\
+      width: 300px;\
+      height: 120px;\
+    \}\
+\
+    button \{\
+      font-size: 1.2rem;\
+      padding: 15px 30px;\
+      border-radius: 30px;\
+      border: none;\
+      cursor: pointer;\
+      position: absolute;\
+      transition: transform 0.2s ease;\
+    \}\
+\
+    #yesBtn \{\
+      background-color: #e60026;\
+      color: white;\
+      left: 0;\
+      bottom: 0;\
+    \}\
+\
+    #noBtn \{\
+      background-color: white;\
+      color: #e60026;\
+      border: 2px solid #e60026;\
+      right: 0;\
+      bottom: 0;\
+    \}\
+\
+    /* Celebration page */\
+    #celebration h1 \{\
+      font-size: 3.5rem;\
+      margin-bottom: 20px;\
+    \}\
+\
+    #celebration img \{\
+      width: 250px;\
+      max-width: 80%;\
+      margin-bottom: 20px;\
+    \}\
+\
+    canvas \{\
+      position: fixed;\
+      top: 0;\
+      left: 0;\
+      pointer-events: none;\
+    \}\
+  </style>\
+</head>\
+<body>\
+\
+  <!-- Main Page -->\
+  <div id="main" class="page active">\
+    <h1>Will you be my Valentine? \uc0\u10084 \u65039 </h1>\
+    <div class="buttons">\
+      <button id="yesBtn">Yes</button>\
+      <button id="noBtn">No</button>\
+    </div>\
+  </div>\
+\
+  <!-- Celebration Page -->\
+  <div id="celebration" class="page">\
+    <h1>YAY!!! \uc0\u55357 \u56470 \u55356 \u57225 </h1>\
+    <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" alt="Celebration GIF" />\
+    <p>You made my day \uc0\u10084 \u65039 </p>\
+  </div>\
+\
+  <canvas id="confetti"></canvas>\
+\
+  <script>\
+    const noBtn = document.getElementById('noBtn');\
+    const yesBtn = document.getElementById('yesBtn');\
+    const mainPage = document.getElementById('main');\
+    const celebrationPage = document.getElementById('celebration');\
+\
+    // Make NO button run away\
+    noBtn.addEventListener('mouseenter', () => \{\
+      const container = document.querySelector('.buttons');\
+      const maxX = container.clientWidth - noBtn.clientWidth;\
+      const maxY = container.clientHeight - noBtn.clientHeight;\
+\
+      const randX = Math.random() * maxX;\
+      const randY = Math.random() * maxY;\
+\
+      noBtn.style.left = randX + 'px';\
+      noBtn.style.top = randY + 'px';\
+    \});\
+\
+    // YES button click\
+    yesBtn.addEventListener('click', () => \{\
+      mainPage.classList.remove('active');\
+      celebrationPage.classList.add('active');\
+      startConfetti();\
+    \});\
+\
+    /* Confetti Animation */\
+    const canvas = document.getElementById('confetti');\
+    const ctx = canvas.getContext('2d');\
+    let confettiPieces = [];\
+\
+    function resizeCanvas() \{\
+      canvas.width = window.innerWidth;\
+      canvas.height = window.innerHeight;\
+    \}\
+    window.addEventListener('resize', resizeCanvas);\
+    resizeCanvas();\
+\
+    function startConfetti() \{\
+      confettiPieces = [];\
+      for (let i = 0; i < 200; i++) \{\
+        confettiPieces.push(\{\
+          x: Math.random() * canvas.width,\
+          y: Math.random() * canvas.height - canvas.height,\
+          r: Math.random() * 6 + 4,\
+          d: Math.random() * 2 + 1,\
+          color: Math.random() > 0.5 ? '#e60026' : '#ffb3b3'\
+        \});\
+      \}\
+      requestAnimationFrame(updateConfetti);\
+    \}\
+\
+    function updateConfetti() \{\
+      ctx.clearRect(0, 0, canvas.width, canvas.height);\
+      confettiPieces.forEach(p => \{\
+        ctx.beginPath();\
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);\
+        ctx.fillStyle = p.color;\
+        ctx.fill();\
+        p.y += p.d;\
+        if (p.y > canvas.height) p.y = -10;\
+      \});\
+      requestAnimationFrame(updateConfetti);\
+    \}\
+  </script>\
+</body>\
+</html>\
+}
